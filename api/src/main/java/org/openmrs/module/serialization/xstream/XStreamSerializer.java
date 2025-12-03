@@ -24,6 +24,7 @@ import java.util.jar.JarEntry;
 import java.util.jar.JarFile;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.lang.reflect.Method;
 
 import org.openmrs.BaseOpenmrsData;
 import org.openmrs.BaseOpenmrsMetadata;
@@ -121,7 +122,11 @@ public class XStreamSerializer implements OpenmrsSerializer {
 		} else {
 			this.xstream = customXstream;
 		}
-		
+		try {
+			Method allowTypesByWildcard = xstream.getClass().getMethod("allowTypesByWildcard", String[].class);
+			allowTypesByWildcard.invoke(xstream, (Object) new String[] { "org.openmrs.module.kenyaemr.**" });
+		} catch (Exception e) {
+		}
 		// config the basic attributes
 		
 		// BaseOpenmrsObject
