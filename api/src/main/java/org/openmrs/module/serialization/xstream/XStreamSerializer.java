@@ -124,8 +124,11 @@ public class XStreamSerializer implements OpenmrsSerializer {
 		}
 		try {
 			Method allowTypesByWildcard = xstream.getClass().getMethod("allowTypesByWildcard", String[].class);
-			allowTypesByWildcard.invoke(xstream, (Object) new String[] { "org.openmrs.module.kenyaemr.**" });
+			allowTypesByWildcard.invoke(xstream, (Object) new String[] { "org.openmrs.**",
+				"org.apache.commons.logging.**" });
 		} catch (Exception e) {
+			System.err.println("XStreamSerializer: Error setting allowed types via reflection. Security restrictions may block deserialization.");
+			e.printStackTrace();
 		}
 		// config the basic attributes
 		
